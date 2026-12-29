@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sindhu Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Nitta Sindhu</h1>
+    <p>Software Developer</p>
+
+    <!-- Dark / Light Mode -->
+    <button id="themeToggle" type="button">🌙 Dark Mode</button>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<h1 class="welcome">Welcome to My Portfolio</h1>
+
+<section id="about">
+    <h2>About Me</h2>
+    <img src="profile.jpg" alt="Nitta Sindhu profile photo">
+    <p>
+        Hello! I am Nitta Sindhu. I am pursuing B.Tech in
+        Information Technology. I am interested in software
+        development and learning new technologies.
+    </p>
+</section>
+
+<section id="skills">
+    <h2>My Skills</h2>
+    <ul>
+        <li>C Programming</li>
+        <li>Java</li>
+        <li>Python</li>
+        <li>HTML</li>
+    </ul>
+</section>
+
+<section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <h3>Farms Tools Hub</h3>
+            <p>A platform related to farming tools.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Personal Portfolio</h3>
+            <p>A website to showcase my skills and profile.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Student Management</h3>
+            <p>A basic project to manage student details.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+
+    <form id="contactForm">
+
+        <label for="name">Name:</label>
+        <input type="text" id="name"
+               placeholder="Enter your name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email"
+               placeholder="Enter your email" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message"
+                  placeholder="Enter your message"
+                  required></textarea>
+
+        <button type="submit">Send Message</button>
+
+        <p id="formMessage" aria-live="polite"></p>
+
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Nitta Sindhu. All Rights Reserved.</p>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="backToTop" type="button" title="Back to Top">
+    ↑
+</button>
+
+<script>
+
+// 1. DARK / LIGHT MODE
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        themeToggle.textContent = "☀️ Light Mode";
+    } else {
+        themeToggle.textContent = "🌙 Dark Mode";
+    }
+
+});
+
+
+// 2. CONTACT FORM VALIDATION
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (name === "" || email === "" || message === "") {
+        formMessage.textContent = "Please fill in all fields.";
+        formMessage.style.color = "red";
+        return;
+    }
+
+    if (!contactForm.checkValidity()) {
+        formMessage.textContent = "Please enter a valid email address.";
+        formMessage.style.color = "red";
+        contactForm.reportValidity();
+        return;
+    }
+
+    formMessage.textContent = "Thank you! Your message is valid.";
+    formMessage.style.color = "green";
+
+    contactForm.reset();
+
+});
+
+
+// 3. BACK TO TOP BUTTON
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+
+    if (window.scrollY > 200) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";
+    }
+
+});
+
+backToTop.addEventListener("click", function() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
